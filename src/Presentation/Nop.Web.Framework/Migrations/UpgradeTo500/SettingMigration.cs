@@ -10,6 +10,7 @@ using Nop.Core.Domain.Shipping;
 using Nop.Data;
 using Nop.Data.Migrations;
 using Nop.Web.Framework.Extensions;
+using Nop.Core.Domain.Media;
 
 namespace Nop.Web.Framework.Migrations.UpgradeTo500;
 
@@ -87,6 +88,14 @@ public class SettingMigration : MigrationBase
         this.SetSettingIfNotExists<OrderSettings, List<string>>(settings => settings.AutoCancelIgnoredPaymentMethods, []);
         this.SetSettingIfNotExists<OrderSettings, bool>(settings => settings.AutoCancelRestoreShoppingCart, false);
         this.SetSettingIfNotExists<OrderSettings, DateTime?>(settings => settings.AutoCancelIgnoreBeforeUtc, DateTime.UtcNow);
+
+        //#4279
+        this.SetSettingIfNotExists<MediaSettings, bool>(settings => settings.Object3dCameraControlEnabled, true);
+        this.SetSettingIfNotExists<MediaSettings, bool>(settings => settings.Object3dZoomEnabled, true);
+        this.SetSettingIfNotExists<MediaSettings, bool>(settings => settings.Object3dAutoRotateEnabled, false);
+        this.SetSettingIfNotExists<MediaSettings, bool>(settings => settings.Object3dLazyLoadingEnabled, true);
+        this.SetSettingIfNotExists<MediaSettings, int>(settings => settings.Object3dUploadSizeLimit, 20);
+        this.SetSettingIfNotExists<MediaSettings, int>(settings => settings.Object3dDefaultPreviewImageId, 0);
     }
 
     public override void Down()

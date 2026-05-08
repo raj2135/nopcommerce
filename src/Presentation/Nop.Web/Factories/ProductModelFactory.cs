@@ -309,7 +309,7 @@ public partial class ProductModelFactory : IProductModelFactory
                     //or check for attribute price adjustment, in this case we should add it to the base product price
                     var attributeValues = await _productAttributeParser.ParseProductAttributeValuesAsync(attributesXml);
 
-                    var additionalCharge = decimal.Zero; 
+                    var additionalCharge = decimal.Zero;
                     foreach (var attributeValue in attributeValues)
                         additionalCharge += await _priceCalculationService.GetProductAttributeValuePriceAdjustmentAsync(product, attributeValue, customer, store);
 
@@ -1292,6 +1292,47 @@ public partial class ProductModelFactory : IProductModelFactory
         return (cachedPictures.DefaultPictureModel, allPictureModels, allvideoModels);
     }
 
+
+    /// <summary>
+    /// Prepare product 3d object model
+    /// </summary>
+    /// <param name="product">Product</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the product 3d object model
+    /// </returns>
+    protected virtual async Task<Product3dObjectModel> PrepareProduct3dObjectModelAsync(Product product)
+    {
+
+        //prepare picture model
+        var cacheKey = _staticCacheManager.PrepareKeyForDefaultCache(NopModelCacheDefaults.Product3dObjectModelKey,
+            product, _mediaSettings.ProductDetailsPictureSize, _mediaSettings.ProductThumbPictureSizeOnProductDetailsPage);
+
+        return await _staticCacheManager.GetAsync(cacheKey, async () =>
+        {
+            var product3dObject = await _productService.GetProduct3dObjectAsync(product);
+            if (product3dObject is null)
+                return null;
+
+            var picture3dPreview = await _pictureService.GetPictureByIdAsync(product3dObject.PreviewPictureId ?? 0);
+
+            (var imageUrl, _) = await _pictureService.GetPictureUrlAsync(picture3dPreview, _mediaSettings.ProductDetailsPictureSize, true);
+            (var thumbImageUrl, _) = await _pictureService.GetPictureUrlAsync(picture3dPreview, _mediaSettings.ProductThumbPictureSizeOnProductDetailsPage, true, defaultPictureType: PictureType.Object3d);
+
+            return new Product3dObjectModel
+            {
+                AlternateText = product3dObject.AltAttribute,
+                ObjectUrl = $"/{NopMediaDefaults.Default3dObjectsDirectoryName}/{product3dObject.FileName}",
+                PosterImageUrl = imageUrl,
+                ThumbImageUrl = thumbImageUrl,
+                AutoRotateEnabled = _mediaSettings.Object3dAutoRotateEnabled,
+                ZoomEnabled = _mediaSettings.Object3dZoomEnabled,
+                CameraControlEnabled = _mediaSettings.Object3dCameraControlEnabled,
+                LazyLoadEnabled = _mediaSettings.Object3dLazyLoadingEnabled
+            };
+        });
+    }
+
     #endregion
 
     #region Methods
@@ -1567,6 +1608,7 @@ public partial class ProductModelFactory : IProductModelFactory
         (model.DefaultPictureModel, allPictureModels, allVideoModels) = await PrepareProductDetailsPictureModelAsync(product, isAssociatedProduct);
         model.PictureModels = allPictureModels;
         model.VideoModels = allVideoModels;
+        model.Product3dObjectModel = await PrepareProduct3dObjectModelAsync(product);
 
         //price
         model.ProductPrice = await PrepareProductPriceModelAsync(product);

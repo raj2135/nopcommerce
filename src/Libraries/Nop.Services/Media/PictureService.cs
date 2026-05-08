@@ -441,6 +441,7 @@ public partial class PictureService : IPictureService
         var defaultImageFileName = defaultPictureType switch
         {
             PictureType.Avatar => await _settingService.GetSettingByKeyAsync("Media.Customer.DefaultAvatarImageName", NopMediaDefaults.DefaultAvatarFileName),
+            PictureType.Object3d => await _settingService.GetSettingByKeyAsync("Media.Default3dPreviewImageName", NopMediaDefaults.Default3dPreviewFileName),
             _ => await _settingService.GetSettingByKeyAsync("Media.DefaultImageName", NopMediaDefaults.DefaultImageFileName),
         };
         var filePath = await GetPictureLocalPathAsync(defaultImageFileName);

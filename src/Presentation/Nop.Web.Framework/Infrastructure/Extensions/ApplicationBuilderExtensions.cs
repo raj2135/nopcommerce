@@ -323,7 +323,7 @@ public static class ApplicationBuilderExtensions
         //add support for backups
         var provider = new FileExtensionContentTypeProvider
         {
-            Mappings = { [".bak"] = MimeTypes.ApplicationOctetStream }
+            Mappings = { [".bak"] = MimeTypes.ApplicationOctetStream, [".glb"] = MimeTypes.ModelGlb }
         };
 
         application.UseStaticFiles(new StaticFileOptions
@@ -350,6 +350,13 @@ public static class ApplicationBuilderExtensions
         {
             FileProvider = new PhysicalFileProvider(fileProvider.GetAbsolutePath("icons")),
             RequestPath = "/icons",
+            ContentTypeProvider = provider
+        });
+
+        application.UseStaticFiles(new StaticFileOptions
+        {
+            FileProvider = new PhysicalFileProvider(fileProvider.GetAbsolutePath(NopMediaDefaults.Default3dObjectsDirectoryName)),
+            RequestPath = $"/{NopMediaDefaults.Default3dObjectsDirectoryName}",
             ContentTypeProvider = provider
         });
 

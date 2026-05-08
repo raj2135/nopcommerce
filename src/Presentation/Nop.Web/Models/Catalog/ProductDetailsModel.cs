@@ -41,6 +41,9 @@ public partial record ProductDetailsModel : BaseNopEntityModel, IMetaTagsSupport
     //videos
     public IList<VideoModel> VideoModels { get; set; }
 
+    //3d model
+    public Product3dObjectModel Product3dObjectModel { get; set; }
+
     public string Name { get; set; }
     public string ShortDescription { get; set; }
     public string FullDescription { get; set; }

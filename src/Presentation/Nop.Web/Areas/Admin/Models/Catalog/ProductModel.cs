@@ -446,6 +446,9 @@ public partial record ProductModel : BaseNopEntityModel,
     public ProductVideoModel AddVideoModel { get; set; }
     public IList<ProductVideoModel> ProductVideoModels { get; set; }
 
+    //3d object
+    public Product3dObjectModel Product3dObject { get; set; }
+
     //product attributes
     public bool ProductAttributesExist { get; set; }
     public bool CanCreateCombinations { get; set; }

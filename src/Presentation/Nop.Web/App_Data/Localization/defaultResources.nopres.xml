@@ -3789,6 +3789,30 @@
   <LocaleResource Name="Admin.Catalog.Products.Multimedia">
     <Value>Multimedia</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d">
+    <Value>3D model</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Fields.FileName">
+    <Value>3D model file</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Fields.FileName.Hint">
+    <Value>Upload a .glb file containing a 3D model to be displayed on the product page.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Fields.Preview">
+    <Value>Preview</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Fields.Preview.Hint">
+    <Value>Upload an image to be used as the thumbnail and displayed as a poster in the viewport until the 3D object is loaded.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Fields.AltAttribute">
+    <Value>Alternative text</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Fields.AltAttribute.Hint">
+    <Value>The "alt" attribute for the "model-viewer" HTML element.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.Products.Multimedia.Object3d.Save">
+    <Value>Save</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Catalog.Products.Multimedia.Pictures">
     <Value>Pictures</Value>
   </LocaleResource>
@@ -8236,6 +8260,9 @@
   <LocaleResource Name="Admin.Configuration.Settings.Media.BlockTitle.Product">
     <Value>Product</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.BlockTitle.Product3dObject">
+    <Value>Product 3D models</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Media.CartThumbPictureSize">
     <Value>Cart/Wishlist thumbnail image size</Value>
   </LocaleResource>
@@ -8302,18 +8329,60 @@
   <LocaleResource Name="Admin.Configuration.Settings.Media.OrderThumbPictureSize.Hint">
     <Value>The default size (pixels) for product thumbnail images on the order details page.</Value>
   </LocaleResource>
-    <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath">
-        <Value>Path to the picture files</Value>
-    </LocaleResource>
-    <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath.Hint">
-        <Value>Set up the path on the file system to store the picture files</Value>
-    </LocaleResource>
-    <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath.Move">
-        <Value>Move pictures</Value>
-    </LocaleResource>
-    <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath.NotGrantedPermission">
-        <Value>The '{0}' account is not granted with Modify permission on folder '{1}'. Please configure these permissions.</Value>
-    </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dAutoRotateEnabled">
+    <Value>Auto-rotate</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dAutoRotateEnabled.Hint">
+    <Value>Check this option to enable automatic rotation of product 3D models in the viewport.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dCameraControlEnabled">
+    <Value>Camera control</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dCameraControlEnabled.Hint">
+    <Value>Check this option to enable camera control in the viewport.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dDefaultPreviewImage">
+    <Value>Default 3D preview</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dDefaultPreviewImage.Hint">
+    <Value>Upload a picture to be used as the default 3D preview. If nothing is uploaded, {0} will be used.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dLazyLoadingEnabled">
+    <Value>Lazy loading</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dLazyLoadingEnabled.Hint">
+    <Value>Check this option to enable lazy loading of 3D models on the product details page.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dShowBeforePictures">
+    <Value>Show product 3D model before pictures</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dShowBeforePictures.Hint">
+    <Value>Check this option to display the 3D model first in the gallery on the product details page.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dUploadSizeLimit">
+    <Value>Upload size limit</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dUploadSizeLimit.Hint">
+    <Value>The maximum allowed upload size for product 3D model (in megabytes).</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dZoomEnabled">
+    <Value>Zoom</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.Object3dZoomEnabled.Hint">
+    <Value>Check this option to enable zoom functionality for product 3D models.</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath">
+      <Value>Path to the picture files</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath.Hint">
+      <Value>Set up the path on the file system to store the picture files</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath.Move">
+      <Value>Move pictures</Value>
+  </LocaleResource>
+  <LocaleResource Name="Admin.Configuration.Settings.Media.PicturePath.NotGrantedPermission">
+      <Value>The '{0}' account is not granted with Modify permission on folder '{1}'. Please configure these permissions.</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Configuration.Settings.Media.PicturesStoredIntoDatabase">
     <Value>Pictures are stored into...</Value>
   </LocaleResource>

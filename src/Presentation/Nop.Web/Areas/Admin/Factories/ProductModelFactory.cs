@@ -8,6 +8,7 @@ using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Common;
 using Nop.Core.Domain.Directory;
 using Nop.Core.Domain.Discounts;
+using Nop.Core.Domain.Media;
 using Nop.Core.Domain.Orders;
 using Nop.Core.Domain.Tax;
 using Nop.Core.Domain.Vendors;
@@ -78,8 +79,10 @@ public partial class ProductModelFactory : IProductModelFactory
     protected readonly IUrlRecordService _urlRecordService;
     protected readonly IVideoService _videoService;
     protected readonly IWarehouseService _warehouseService;
+    protected readonly IWebHelper _webHelper;
     protected readonly IWorkContext _workContext;
     protected readonly MeasureSettings _measureSettings;
+    protected readonly MediaSettings _mediaSettings;
     protected readonly NopHttpClient _nopHttpClient;
     protected readonly TaxSettings _taxSettings;
     protected readonly VendorSettings _vendorSettings;
@@ -124,8 +127,10 @@ public partial class ProductModelFactory : IProductModelFactory
         IUrlRecordService urlRecordService,
         IVideoService videoService,
         IWarehouseService warehouseService,
+        IWebHelper webHelper,
         IWorkContext workContext,
         MeasureSettings measureSettings,
+        MediaSettings mediaSettings,
         NopHttpClient nopHttpClient,
         TaxSettings taxSettings,
         VendorSettings vendorSettings)
@@ -166,8 +171,10 @@ public partial class ProductModelFactory : IProductModelFactory
         _urlRecordService = urlRecordService;
         _videoService = videoService;
         _warehouseService = warehouseService;
+        _webHelper = webHelper;
         _workContext = workContext;
         _measureSettings = measureSettings;
+        _mediaSettings = mediaSettings;
         _nopHttpClient = nopHttpClient;
         _taxSettings = taxSettings;
         _vendorSettings = vendorSettings;
@@ -377,11 +384,11 @@ public partial class ProductModelFactory : IProductModelFactory
                                     await _productAttributeParser.ParseProductAttributeValuesAsync(productAttributeMapping
                                         .ConditionAttributeXml);
                                 foreach (var attributeValue in selectedValues)
-                                foreach (var item in attributeModel.Values)
-                                {
-                                    if (attributeValue.Id == item.Id)
-                                        item.IsPreSelected = true;
-                                }
+                                    foreach (var item in attributeModel.Values)
+                                    {
+                                        if (attributeValue.Id == item.Id)
+                                            item.IsPreSelected = true;
+                                    }
                             }
 
                             break;
@@ -677,6 +684,34 @@ public partial class ProductModelFactory : IProductModelFactory
         return searchModel;
     }
 
+    /// <summary>
+    /// Prepare product 3D object model
+    /// </summary>
+    /// <param name="model">Product 3D object model</param>
+    /// <param name="product">Product</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the product 3D object model
+    /// </returns>
+    protected virtual async Task<Product3dObjectModel> PrepareProduct3dObjectModelAsync(Product3dObjectModel model, Product product)
+    {
+        ArgumentNullException.ThrowIfNull(product);
+
+        var product3dObject = await _productService.GetProduct3dObjectAsync(product);
+
+        if (product3dObject is not null)
+        {
+            model ??= product3dObject.ToModel<Product3dObjectModel>();
+            model.FileUrl = $"{_webHelper.GetStoreLocation()}{NopMediaDefaults.Default3dObjectsDirectoryName}/{model.FileName}";
+            model.UploadLimit = _mediaSettings.Object3dUploadSizeLimit;
+            model.PictureUrl = product3dObject.PreviewPictureId.HasValue ? await _pictureService.GetPictureUrlAsync(product3dObject.PreviewPictureId.Value) : string.Empty;
+
+            return model;
+        }
+
+        return new Product3dObjectModel { UploadLimit = _mediaSettings.Object3dUploadSizeLimit };
+    }
+
     #endregion
 
     #region Methods
@@ -888,6 +923,8 @@ public partial class ProductModelFactory : IProductModelFactory
             await PrepareStockQuantityHistorySearchModelAsync(model.StockQuantityHistorySearchModel, product);
             PrepareProductAttributeMappingSearchModel(model.ProductAttributeMappingSearchModel, product);
             PrepareProductAttributeCombinationSearchModel(model.ProductAttributeCombinationSearchModel, product);
+
+            model.Product3dObject = await PrepareProduct3dObjectModelAsync(null, product);
 
             //define localized model configuration action
             localizedModelConfiguration = async (locale, languageId) =>
@@ -1663,7 +1700,7 @@ public partial class ProductModelFactory : IProductModelFactory
             };
         }
 
-        var attribute = await _specificationAttributeService.GetProductSpecificationAttributeByIdAsync(specificationId.Value) 
+        var attribute = await _specificationAttributeService.GetProductSpecificationAttributeByIdAsync(specificationId.Value)
                         ?? throw new ArgumentException("No specification attribute found with the specified id");
 
         //a vendor should have access only to his products

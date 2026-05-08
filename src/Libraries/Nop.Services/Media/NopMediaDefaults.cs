@@ -29,4 +29,14 @@ public static partial class NopMediaDefaults
     /// Gets a default image file name
     /// </summary>
     public static string DefaultImageFileName => "default-image.png";
-}
+
+    /// <summary>
+    /// Gets the directory name with the 3D object files
+    /// </summary>
+    public static string Default3dObjectsDirectoryName => $"{DefaultImagesPath}/3d";
+
+    /// <summary>
+    /// Gets the default 3D preview file name
+    /// </summary>
+    public static string Default3dPreviewFileName => "default-3d-preview-image.png";
+}       
