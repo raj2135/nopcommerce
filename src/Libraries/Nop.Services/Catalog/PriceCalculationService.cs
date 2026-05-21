@@ -89,8 +89,8 @@ public partial class PriceCalculationService : IPriceCalculationService
         var applicablePriceLists = new Dictionary<PriceList, decimal?>();
         foreach (var priceList in priceLists)
         {
-            var isApplicable = (priceList.StartDateUtc == null || priceList.StartDateUtc <= now) &&
-                              (priceList.EndDateUtc == null || priceList.EndDateUtc >= now);
+            var isApplicable = (priceList.StartDateUtc == null || priceList.StartDateUtc <= now)
+                && (priceList.EndDateUtc == null || priceList.EndDateUtc >= now);
 
             if (!isApplicable)
                 continue;

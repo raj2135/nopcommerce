@@ -151,7 +151,7 @@ public partial class PriceListController : BaseAdminController
     [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_VIEW)]
     public virtual async Task<IActionResult> Edit(int id)
     {
-        //try to get a filter level value with the specified id
+        //try to get a price list with the specified id
         var priceList = await _priceListService.GetPriceListByIdAsync(id);
         if (priceList == null)
             return RedirectToAction("List");
@@ -166,7 +166,7 @@ public partial class PriceListController : BaseAdminController
     [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_CREATE_EDIT_DELETE)]
     public virtual async Task<IActionResult> Edit(PriceListModel model, bool continueEditing)
     {
-        //try to get a filter level value with the specified id
+        //try to get a price list with the specified id
         var priceList = await _priceListService.GetPriceListByIdAsync(model.Id);
         if (priceList == null)
             return RedirectToAction("List");
@@ -229,7 +229,7 @@ public partial class PriceListController : BaseAdminController
     [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_CREATE_EDIT_DELETE)]
     public virtual async Task<IActionResult> Delete(int id)
     {
-        //try to get a filter level value with the specified id
+        //try to get a price list with the specified id
         var priceList = await _priceListService.GetPriceListByIdAsync(id);
         if (priceList == null)
             return RedirectToAction("List");
@@ -510,5 +510,4 @@ public partial class PriceListController : BaseAdminController
     #endregion
 
     #endregion
-
 }

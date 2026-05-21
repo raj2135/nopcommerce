@@ -101,17 +101,11 @@ public partial class PriceListService : IPriceListService
             }
 
             if (hasCustomerRoleFilter && hasCustomerFilter)
-            {
                 query = roleFilteredQuery.Union(customerFilteredQuery);
-            }
             else if (hasCustomerRoleFilter)
-            {
                 query = roleFilteredQuery;
-            }
             else
-            {
                 query = customerFilteredQuery;
-            }
 
             query = query.Distinct();
         }
@@ -142,11 +136,7 @@ public partial class PriceListService : IPriceListService
         return await _priceListRepository.GetAllAsync(query =>
         {
             return ApplyPriceListFilters(query, customerRoleIds, customerIds, isActive);
-        }, cache =>
-        {
-            return cache.PrepareKeyForDefaultCache(NopPriceListDefaults.PriceListAllCacheKey, 
-                customerRoleIds, customerIds, isActive);
-        });
+        }, cache => cache.PrepareKeyForDefaultCache(NopPriceListDefaults.PriceListAllCacheKey, customerRoleIds, customerIds, isActive));
     }
 
     /// <summary>
@@ -178,7 +168,7 @@ public partial class PriceListService : IPriceListService
     /// <param name="priceList">Price list</param>
     /// <returns>
     /// A task that represents the asynchronous operation
-    /// The task result contains the result
+    /// The task result contains the list of customer roles
     /// </returns>
     public virtual async Task<IList<CustomerRole>> GetCustomerRolesAsync(PriceList priceList)
     {
@@ -224,14 +214,14 @@ public partial class PriceListService : IPriceListService
     /// <summary>
     /// Gets a price list
     /// </summary>
-    /// <param name="priceList">Price list identifier</param>
+    /// <param name="priceListId">Price list identifier</param>
     /// <returns>
     /// A task that represents the asynchronous operation
     /// The task result contains the price list
     /// </returns>
-    public virtual async Task<PriceList> GetPriceListByIdAsync(int priceList)
+    public virtual async Task<PriceList> GetPriceListByIdAsync(int priceListId)
     {
-        return await _priceListRepository.GetByIdAsync(priceList);
+        return await _priceListRepository.GetByIdAsync(priceListId);
     }
 
     /// <summary>
@@ -289,11 +279,12 @@ public partial class PriceListService : IPriceListService
         if (priceListId == 0)
             return new PagedList<PriceListItem>(new List<PriceListItem>(), pageIndex, pageSize);
 
-        var query = from pc in _priceListItemRepository.Table
-                    join p in _productRepository.Table on pc.ProductId equals p.Id
-                    where pc.PriceListId == priceListId && !p.Deleted
-                    orderby pc.Id
-                    select pc;
+        var query =
+            from pc in _priceListItemRepository.Table
+            join p in _productRepository.Table on pc.ProductId equals p.Id
+            where pc.PriceListId == priceListId && !p.Deleted
+            orderby pc.Id
+            select pc;
 
         return await query.ToPagedListAsync(pageIndex, pageSize);
     }
@@ -386,11 +377,12 @@ public partial class PriceListService : IPriceListService
         if (priceListId == 0)
             return new PagedList<PriceListCustomer>(new List<PriceListCustomer>(), pageIndex, pageSize);
 
-        var query = from plc in _priceListCustomerRepository.Table
-                    join c in _customerRepository.Table on plc.CustomerId equals c.Id
-                    where plc.PriceListId == priceListId && !c.Deleted
-                    orderby plc.Id
-                    select plc;
+        var query =
+            from plc in _priceListCustomerRepository.Table
+            join c in _customerRepository.Table on plc.CustomerId equals c.Id
+            where plc.PriceListId == priceListId && !c.Deleted
+            orderby plc.Id
+            select plc;
 
         return await query.ToPagedListAsync(pageIndex, pageSize);
     }

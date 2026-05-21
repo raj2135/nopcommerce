@@ -52,7 +52,7 @@ public partial class PriceList : BaseEntity
     #region Custom properties
 
     /// <summary>
-    /// Gets or sets the order status
+    /// Gets or sets the price calculation type
     /// </summary>
     public PriceCalculationTypeEnum PriceCalculationType
     {

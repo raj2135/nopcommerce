@@ -43,7 +43,7 @@ public partial interface IPriceListService
     /// <param name="priceList">Price list</param>
     /// <returns>
     /// A task that represents the asynchronous operation
-    /// The task result contains the result
+    /// The task result contains the list of customer roles
     /// </returns>
     Task<IList<CustomerRole>> GetCustomerRolesAsync(PriceList priceList);
 
@@ -67,12 +67,12 @@ public partial interface IPriceListService
     /// <summary>
     /// Gets a price list
     /// </summary>
-    /// <param name="priceList">Price list identifier</param>
+    /// <param name="priceListId">Price list identifier</param>
     /// <returns>
     /// A task that represents the asynchronous operation
     /// The task result contains the price list
     /// </returns>
-    Task<PriceList> GetPriceListByIdAsync(int priceList);
+    Task<PriceList> GetPriceListByIdAsync(int priceListId);
 
     /// <summary>
     /// Get price lists by identifiers
@@ -165,7 +165,7 @@ public partial interface IPriceListService
     Task<IPagedList<PriceListCustomer>> GetPriceListCustomersByPriceListIdAsync(int priceListId,
         int pageIndex = 0, int pageSize = int.MaxValue);
 
-    // <summary>
+    /// <summary>
     /// Gets a price list customer mapping
     /// </summary>
     /// <param name="priceListCustomerId">Price list customer mapping identifier</param>

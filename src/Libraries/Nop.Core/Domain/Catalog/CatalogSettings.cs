@@ -15,7 +15,7 @@ public partial class CatalogSettings : ISettings
     }
 
     /// <summary>
-    /// Price list strategy
+    /// Gets or sets a price list strategy
     /// </summary>
     public PriceListStrategy PriceListStrategy { get; set; }
 

@@ -114,8 +114,8 @@ public partial class PriceListModelFactory : IPriceListModelFactory
         ArgumentNullException.ThrowIfNull(searchModel);
 
         searchModel.AvailableActiveValues = new List<SelectListItem> {
-            new(await _localizationService.GetResourceAsync("Admin.Common.All"), string.Empty),
-            new(await _localizationService.GetResourceAsync("Admin.Common.Yes"), true.ToString(), true),
+            new(await _localizationService.GetResourceAsync("Admin.Common.All"), string.Empty, true),
+            new(await _localizationService.GetResourceAsync("Admin.Common.Yes"), true.ToString()),
             new(await _localizationService.GetResourceAsync("Admin.Common.No"), false.ToString())
         };
 
@@ -210,17 +210,6 @@ public partial class PriceListModelFactory : IPriceListModelFactory
             //prepare nested search model
             PreparePriceListProductSearchModel(model.PriceListItemSearchModel, priceList);
             PreparePriceListCustomerSearchModel(model.PriceListCustomerSearchModel, priceList);
-        }
-        else
-        {
-            //whether to fill in some of properties
-            if (!excludeProperties)
-            {
-                //precheck Registered Role as a default role while creating a new customer through admin
-                var registeredRole = await _customerService.GetCustomerRoleBySystemNameAsync(NopCustomerDefaults.RegisteredRoleName);
-                if (registeredRole != null)
-                    model.SelectedCustomerRoleIds.Add(registeredRole.Id);
-            }
         }
 
         //set default values for the new model

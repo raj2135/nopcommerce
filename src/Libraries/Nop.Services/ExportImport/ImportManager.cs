@@ -1656,12 +1656,6 @@ public partial class ImportManager : IImportManager
 
         var endRow = 2;
 
-        //var tempProperty = manager.GetDefaultProperty("OrderGuid");
-        //var orderGuidCellNum = tempProperty?.PropertyOrderPosition ?? -1;
-
-        //tempProperty = manager.GetDefaultProperty("CustomerGuid");
-        //var customerGuidCellNum = tempProperty?.PropertyOrderPosition ?? -1;
-
         var allPriceListItemSkus = new List<string>();
         var countPriceListsInFile = 0;
 
@@ -3734,7 +3728,7 @@ public partial class ImportManager : IImportManager
 
         for (var iRow = 2; iRow < metadata.EndRow; iRow++)
         {
-            //imports products 
+            //imports items 
             if (worksheet.Row(iRow).OutlineLevel != 0)
             {
                 if (lastLoadedPriceList == null)
@@ -3822,7 +3816,7 @@ public partial class ImportManager : IImportManager
                     ? _priceListService.InsertPriceListAsync(priceList)
                     : _priceListService.UpdatePriceListAsync(priceList));
 
-            // custome role mappings
+            //customer role mappings
             if (rolesToSave.Any())
             {
                 var priceListCustomerRoles = await _priceListService.GetCustomerRolesAsync(priceList);
