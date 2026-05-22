@@ -600,6 +600,7 @@ public class LocalizationMigration : MigrationBase
             //#8098
             ["Admin.Catalog.PriceLists.Fields.Name"] = "Name",
             ["Admin.Catalog.PriceLists.Fields.Name.Hint"] = "The name of the price list.",
+            ["Admin.Catalog.PriceLists.Fields.Name.Required"] = "The name of the price list is required.",
             ["Admin.Catalog.PriceLists.Fields.Description"] = "Description",
             ["Admin.Catalog.PriceLists.Fields.Description.Hint"] = "The description of the price list.",
             ["Admin.Catalog.PriceLists.Fields.Active"] = "Active",
@@ -660,6 +661,12 @@ public class LocalizationMigration : MigrationBase
             ["ActivityLog.ExportPriceLists"] = "{0} price lists were exported",
             ["ActivityLog.ImportPriceLists"] = "{0} price lists were imported",
             ["Admin.PriceLists.Import.ProductsDontExist"] = "Products with the following SKUs don't exist: {0}",
+
+            ["Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.PercentageDecrease"] = "Percentage decrease",
+            ["Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.PercentageIncrease"] = "Percentage increase",
+            ["Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.AmountDecrease"] = "Amount decrease",
+            ["Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.AmountIncrease"] = "Amount increase",
+            ["Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.FixedPrice"] = "Fixed price",
         });
 
         #endregion

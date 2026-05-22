@@ -3155,10 +3155,7 @@ public partial class ExportManager : IExportManager
                 manager.CurrentObject = priceList;
                 await manager.WriteDefaultToXlsxAsync(worksheet, row++);
 
-                //a vendor should have access only to his products
-                var vendor = await _workContext.GetCurrentVendorAsync();
                 var priceListItems = (await _priceListService.GetPriceListItemsByPriceListIdAsync(priceList.Id)).ToList();
-
                 if (!priceListItems.Any())
                     continue;
 

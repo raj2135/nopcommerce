@@ -83,7 +83,7 @@ public partial class PriceCalculationService : IPriceCalculationService
         var customerRoleIds = await _customerService.GetCustomerRoleIdsAsync(customer);
 
         //get all active price lists for customer
-        var priceLists = await _priceListService.GetAllPriceListsAsync(customerRoleIds: customerRoleIds, customerIds: [customer.Id], isActive: true, pageSize: int.MaxValue);
+        var priceLists = await _priceListService.GetAllPriceListsAsync(customerRoleIds: customerRoleIds, customerIds: [customer.Id], isActive: true);
 
         //filter by date
         var applicablePriceLists = new Dictionary<PriceList, decimal?>();

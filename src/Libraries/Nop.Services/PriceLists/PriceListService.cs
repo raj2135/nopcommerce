@@ -63,6 +63,64 @@ public partial class PriceListService : IPriceListService
             async () => await _customerRoleRepository.Table.ToDictionaryAsync(cr => cr.Id));
     }
 
+    /// <summary>
+    /// Apply price list filters to a query
+    /// </summary>
+    /// <param name="query">Initial query</param>
+    /// <param name="customerRoleIds">Customer role identifiers to filter by</param>
+    /// <param name="customerIds">Customer identifiers to filter by</param>
+    /// <param name="isActive">Price list is active</param>
+    /// <returns>Filtered query</returns>
+    protected virtual IQueryable<PriceList> ApplyPriceListFilters(IQueryable<PriceList> query, int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null)
+    {
+        if (isActive.HasValue)
+            query = query.Where(c => c.Active == isActive.Value);
+
+        var hasCustomerRoleFilter = customerRoleIds != null && customerRoleIds.Length > 0;
+        var hasCustomerFilter = customerIds != null && customerIds.Length > 0;
+
+        if (hasCustomerRoleFilter || hasCustomerFilter)
+        {
+            IQueryable<PriceList> roleFilteredQuery = null;
+            IQueryable<PriceList> customerFilteredQuery = null;
+
+            if (hasCustomerRoleFilter)
+            {
+                roleFilteredQuery = query.Join(_priceListCustomerRoleRepository.Table, x => x.Id, y => y.PriceListId,
+                        (x, y) => new { PriceList = x, Mapping = y })
+                    .Where(z => customerRoleIds.Contains(z.Mapping.CustomerRoleId))
+                    .Select(z => z.PriceList);
+            }
+
+            if (hasCustomerFilter)
+            {
+                customerFilteredQuery = query.Join(_priceListCustomerRepository.Table, x => x.Id, y => y.PriceListId,
+                        (x, y) => new { PriceList = x, Mapping = y })
+                    .Where(z => customerIds.Contains(z.Mapping.CustomerId))
+                    .Select(z => z.PriceList);
+            }
+
+            if (hasCustomerRoleFilter && hasCustomerFilter)
+            {
+                query = roleFilteredQuery.Union(customerFilteredQuery);
+            }
+            else if (hasCustomerRoleFilter)
+            {
+                query = roleFilteredQuery;
+            }
+            else
+            {
+                query = customerFilteredQuery;
+            }
+
+            query = query.Distinct();
+        }
+
+        query = query.OrderByDescending(c => c.Priority);
+
+        return query;
+    }
+
     #endregion
 
     #region Methods
@@ -70,7 +128,29 @@ public partial class PriceListService : IPriceListService
     #region Price lists
 
     /// <summary>
-    /// Gets all price lists
+    /// Get all price lists 
+    /// </summary>
+    /// <param name="customerRoleIds">A list of customer role identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
+    /// <param name="customerIds">A list of customer identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
+    /// <param name="isActive">Price list is active; null to load all price lists</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the price lists
+    /// </returns>
+    public virtual async Task<IList<PriceList>> GetAllPriceListsAsync(int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null)
+    {
+        return await _priceListRepository.GetAllAsync(query =>
+        {
+            return ApplyPriceListFilters(query, customerRoleIds, customerIds, isActive);
+        }, cache =>
+        {
+            return cache.PrepareKeyForDefaultCache(NopPriceListDefaults.PriceListAllCacheKey, 
+                customerRoleIds, customerIds, isActive);
+        });
+    }
+
+    /// <summary>
+    /// Search price lists 
     /// </summary>
     /// <param name="customerRoleIds">A list of customer role identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
     /// <param name="customerIds">A list of customer identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
@@ -81,60 +161,15 @@ public partial class PriceListService : IPriceListService
     /// A task that represents the asynchronous operation
     /// The task result contains the price lists
     /// </returns>
-    public virtual async Task<IPagedList<PriceList>> GetAllPriceListsAsync(int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null,
+    public virtual async Task<IPagedList<PriceList>> SearchPriceListsAsync(int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null,
         int pageIndex = 0, int pageSize = int.MaxValue)
     {
-        var customers = await _priceListRepository.GetAllPagedAsync(query =>
+        var priceLists = await _priceListRepository.GetAllPagedAsync(query =>
         {
-            if (isActive.HasValue)
-                query = query.Where(c => c.Active == isActive.Value);
-
-            var hasCustomerRoleFilter = customerRoleIds != null && customerRoleIds.Length > 0;
-            var hasCustomerFilter = customerIds != null && customerIds.Length > 0;
-
-            if (hasCustomerRoleFilter || hasCustomerFilter)
-            {
-                IQueryable<PriceList> roleFilteredQuery = null;
-                IQueryable<PriceList> customerFilteredQuery = null;
-
-                if (hasCustomerRoleFilter)
-                {
-                    roleFilteredQuery = query.Join(_priceListCustomerRoleRepository.Table, x => x.Id, y => y.PriceListId,
-                            (x, y) => new { PriceList = x, Mapping = y })
-                        .Where(z => customerRoleIds.Contains(z.Mapping.CustomerRoleId))
-                        .Select(z => z.PriceList);
-                }
-
-                if (hasCustomerFilter)
-                {
-                    customerFilteredQuery = query.Join(_priceListCustomerRepository.Table, x => x.Id, y => y.PriceListId,
-                            (x, y) => new { PriceList = x, Mapping = y })
-                        .Where(z => customerIds.Contains(z.Mapping.CustomerId))
-                        .Select(z => z.PriceList);
-                }
-
-                if (hasCustomerRoleFilter && hasCustomerFilter)
-                {
-                    query = roleFilteredQuery.Union(customerFilteredQuery);
-                }
-                else if (hasCustomerRoleFilter)
-                {
-                    query = roleFilteredQuery;
-                }
-                else
-                {
-                    query = customerFilteredQuery;
-                }
-
-                query = query.Distinct();
-            }
-
-            query = query.OrderByDescending(c => c.Priority);
-
-            return query;
+            return ApplyPriceListFilters(query, customerRoleIds, customerIds, isActive);
         }, pageIndex, pageSize);
 
-        return customers;
+        return priceLists;
     }
 
     /// <summary>
@@ -209,7 +244,7 @@ public partial class PriceListService : IPriceListService
     /// </returns>
     public virtual async Task<IList<PriceList>> GetPriceListsByIdsAsync(int[] priceListIds)
     {
-        return await _priceListRepository.GetByIdsAsync(priceListIds, cache => default, false);
+        return await _priceListRepository.GetByIdsAsync(priceListIds, _ => default);
     }
 
     /// <summary>

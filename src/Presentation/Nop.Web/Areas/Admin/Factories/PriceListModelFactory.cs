@@ -7,7 +7,6 @@ using Nop.Services.Customers;
 using Nop.Services.Helpers;
 using Nop.Services.Localization;
 using Nop.Services.PriceLists;
-using Nop.Services.Seo;
 using Nop.Web.Areas.Admin.Infrastructure.Mapper.Extensions;
 using Nop.Web.Areas.Admin.Models.Catalog;
 using Nop.Web.Areas.Admin.Models.Customers;
@@ -31,7 +30,6 @@ public partial class PriceListModelFactory : IPriceListModelFactory
     protected readonly IPriceFormatter _priceFormatter;
     protected readonly IPriceListService _priceListService;
     protected readonly IProductService _productService;
-    protected readonly IUrlRecordService _urlRecordService;
 
     #endregion
 
@@ -44,8 +42,7 @@ public partial class PriceListModelFactory : IPriceListModelFactory
         ILocalizationService localizationService,
         IPriceFormatter priceFormatter,
         IPriceListService priceListService,
-        IProductService productService,
-        IUrlRecordService urlRecordService)
+        IProductService productService)
     {
         _catalogSettings = catalogSettings;
         _baseAdminModelFactory = baseAdminModelFactory;
@@ -55,12 +52,11 @@ public partial class PriceListModelFactory : IPriceListModelFactory
         _priceFormatter = priceFormatter;
         _priceListService = priceListService;
         _productService = productService;
-        _urlRecordService = urlRecordService;
     }
 
     #endregion
 
-    #region Utils
+    #region Utilities
 
     /// <summary>
     /// Prepare price list product search model
@@ -117,13 +113,6 @@ public partial class PriceListModelFactory : IPriceListModelFactory
     {
         ArgumentNullException.ThrowIfNull(searchModel);
 
-        //searchModel.UsernamesEnabled = _customerSettings.UsernamesEnabled;
-
-        //search registered customers by default
-        var registeredRole = await _customerService.GetCustomerRoleBySystemNameAsync(NopCustomerDefaults.RegisteredRoleName);
-        if (registeredRole != null)
-            searchModel.SelectedCustomerRoleIds.Add(registeredRole.Id);
-
         searchModel.AvailableActiveValues = new List<SelectListItem> {
             new(await _localizationService.GetResourceAsync("Admin.Common.All"), string.Empty),
             new(await _localizationService.GetResourceAsync("Admin.Common.Yes"), true.ToString(), true),
@@ -151,7 +140,7 @@ public partial class PriceListModelFactory : IPriceListModelFactory
         ArgumentNullException.ThrowIfNull(searchModel);
 
         //get price lists
-        var priceLists = await _priceListService.GetAllPriceListsAsync(customerRoleIds: searchModel.SelectedCustomerRoleIds.ToArray(),
+        var priceLists = await _priceListService.SearchPriceListsAsync(customerRoleIds: searchModel.SelectedCustomerRoleIds.ToArray(),
             isActive: searchModel.SearchIsActive,
             pageIndex: searchModel.Page - 1, pageSize: searchModel.PageSize);
 
@@ -233,8 +222,6 @@ public partial class PriceListModelFactory : IPriceListModelFactory
                     model.SelectedCustomerRoleIds.Add(registeredRole.Id);
             }
         }
-
-        //model.FaxEnabled = _customerSettings.FaxEnabled;
 
         //set default values for the new model
         if (priceList == null)
@@ -364,8 +351,6 @@ public partial class PriceListModelFactory : IPriceListModelFactory
             {
                 var productModel = product.ToModel<ProductModel>();
 
-                productModel.SeName = await _urlRecordService.GetSeNameAsync(product, 0, true, false);
-
                 return productModel;
             });
         });
@@ -425,14 +410,14 @@ public partial class PriceListModelFactory : IPriceListModelFactory
     /// A task that represents the asynchronous operation
     /// The task result contains the customer search model to add to the price list
     /// </returns>
-    public virtual async Task<AddCustomerToPriceListSearchModel> PrepareAddCustomerToPriceListSearchModelAsync(AddCustomerToPriceListSearchModel searchModel)
+    public virtual Task<AddCustomerToPriceListSearchModel> PrepareAddCustomerToPriceListSearchModelAsync(AddCustomerToPriceListSearchModel searchModel)
     {
         ArgumentNullException.ThrowIfNull(searchModel);
 
         //prepare page parameters
         searchModel.SetPopupGridPageSize();
 
-        return searchModel;
+        return Task.FromResult(searchModel);
     }
 
     /// <summary>

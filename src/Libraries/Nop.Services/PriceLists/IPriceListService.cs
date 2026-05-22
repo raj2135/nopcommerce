@@ -11,7 +11,19 @@ namespace Nop.Services.PriceLists;
 public partial interface IPriceListService
 {
     /// <summary>
-    /// Gets all price lists
+    /// Get all price lists 
+    /// </summary>
+    /// <param name="customerRoleIds">A list of customer role identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
+    /// <param name="customerIds">A list of customer identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
+    /// <param name="isActive">Price list is active; null to load all price lists</param>
+    /// <returns>
+    /// A task that represents the asynchronous operation
+    /// The task result contains the price lists
+    /// </returns>
+    Task<IList<PriceList>> GetAllPriceListsAsync(int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null);
+
+    /// <summary>
+    /// Search price lists
     /// </summary>
     /// <param name="customerRoleIds">A list of customer role identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
     /// <param name="customerIds">A list of customer identifiers to filter by (at least one match); pass null or empty list in order to load all price lists; </param>
@@ -22,7 +34,7 @@ public partial interface IPriceListService
     /// A task that represents the asynchronous operation
     /// The task result contains the price lists
     /// </returns>
-    Task<IPagedList<PriceList>> GetAllPriceListsAsync(int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null,
+    Task<IPagedList<PriceList>> SearchPriceListsAsync(int[] customerRoleIds = null, int[] customerIds = null, bool? isActive = null,
         int pageIndex = 0, int pageSize = int.MaxValue);
 
     /// <summary>

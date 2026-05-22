@@ -2829,6 +2829,9 @@
   <LocaleResource Name="Admin.Catalog.PriceLists.Fields.Name.Hint">
     <Value>The name of the price list.</Value>
   </LocaleResource>
+  <LocaleResource Name="Admin.Catalog.PriceLists.Fields.Name.Required">
+    <Value>The name of the price list is required.</Value>
+  </LocaleResource>
   <LocaleResource Name="Admin.Catalog.PriceLists.Fields.PriceCalculationTypeId">
     <Value>Price calculation type</Value>
   </LocaleResource>
@@ -18238,6 +18241,21 @@
   </LocaleResource>
   <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceListStrategy.MinimalPrice">
     <Value>Minimal price</Value>
+  </LocaleResource>
+  <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.PercentageDecrease">
+    <Value>Percentage decrease</Value>
+  </LocaleResource>
+  <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.PercentageIncrease">
+    <Value>Percentage increase</Value>
+  </LocaleResource>
+  <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.AmountDecrease">
+    <Value>Amount decrease</Value>
+  </LocaleResource>
+  <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.AmountIncrease">
+    <Value>Amount increase</Value>
+  </LocaleResource>
+  <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceCalculationTypeEnum.FixedPrice">
+    <Value>Fixed price</Value>
   </LocaleResource>
   <LocaleResource Name="Enums.Nop.Core.Domain.PriceLists.PriceListStrategy.UseByPriority">
     <Value>Use by priority</Value>

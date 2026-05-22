@@ -148,7 +148,7 @@ public partial class PriceListController : BaseAdminController
         return View(model);
     }
 
-    [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_CREATE_EDIT_DELETE)]
+    [CheckPermission(StandardPermission.Catalog.PRICE_LISTS_VIEW)]
     public virtual async Task<IActionResult> Edit(int id)
     {
         //try to get a filter level value with the specified id
@@ -244,24 +244,6 @@ public partial class PriceListController : BaseAdminController
 
         return RedirectToAction("List");
     }
-
-    //[HttpPost]
-    //[CheckPermission(StandardPermission.Catalog.PRICE_LISTS_CREATE_EDIT_DELETE)]
-    //public virtual async Task<IActionResult> DeleteSelected(ICollection<int> selectedIds)
-    //{
-    //    if (selectedIds == null || !selectedIds.Any())
-    //        return NoContent();
-
-    //    var filterLevelValues = await _priceListService.GetPriceListsByIdsAsync(selectedIds.ToArray());
-
-    //    await _priceListService.DeletePriceListsAsync(filterLevelValues);
-
-    //    //activity log
-    //    var activityLogFormat = await _localizationService.GetResourceAsync("ActivityLog.DeletePriceList");
-    //    await _customerActivityService.InsertActivitiesAsync("DeletePriceList", filterLevelValues, filterLevelValue => string.Format(activityLogFormat, filterLevelValue.Id));
-
-    //    return Json(new { Result = true });
-    //}
 
     #endregion
 
