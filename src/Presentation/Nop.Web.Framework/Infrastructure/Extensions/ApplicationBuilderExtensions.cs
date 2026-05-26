@@ -269,6 +269,7 @@ public static class ApplicationBuilderExtensions
     {
         var fileProvider = EngineContext.Current.Resolve<INopFileProvider>();
         var appSettings = EngineContext.Current.Resolve<AppSettings>();
+        var mediaSettings = EngineContext.Current.Resolve<MediaSettings>();
 
         void staticFileResponse(StaticFileResponseContext context)
         {
@@ -299,7 +300,7 @@ public static class ApplicationBuilderExtensions
         //images
         application.UseStaticFiles(new StaticFileOptions
         {
-            FileProvider = new PhysicalFileProvider(fileProvider.GetLocalImagesPath(EngineContext.Current.Resolve<MediaSettings>())),
+            FileProvider = new PhysicalFileProvider(fileProvider.GetLocalImagesPath(mediaSettings)),
             RequestPath = new PathString("/images"),
             OnPrepareResponse = staticFileResponse
         });
@@ -323,7 +324,7 @@ public static class ApplicationBuilderExtensions
         //add support for backups
         var provider = new FileExtensionContentTypeProvider
         {
-            Mappings = { [".bak"] = MimeTypes.ApplicationOctetStream, [".glb"] = MimeTypes.ModelGlb }
+            Mappings = { [".bak"] = MimeTypes.ApplicationOctetStream }
         };
 
         application.UseStaticFiles(new StaticFileOptions
@@ -353,10 +354,12 @@ public static class ApplicationBuilderExtensions
             ContentTypeProvider = provider
         });
 
+        //add support for 3D objects (GLB files)
+        provider.Mappings[".glb"] = MimeTypes.ModelGlb;
         application.UseStaticFiles(new StaticFileOptions
         {
-            FileProvider = new PhysicalFileProvider(fileProvider.GetAbsolutePath(NopMediaDefaults.Default3dObjectsDirectoryName)),
-            RequestPath = $"/{NopMediaDefaults.Default3dObjectsDirectoryName}",
+            FileProvider = new PhysicalFileProvider(fileProvider.Combine(fileProvider.GetLocalImagesPath(mediaSettings), NopMediaDefaults.Default3dObjectsDirectoryName)),
+            RequestPath = new PathString($"/images/3d"),
             ContentTypeProvider = provider
         });
 

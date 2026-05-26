@@ -7,7 +7,7 @@ namespace Nop.Web.Areas.Admin.Models.Catalog;
 /// <summary>
 /// Represents a product 3D object
 /// </summary>
-public record Product3dObjectModel : BaseNopEntityModel
+public partial record Product3dObjectModel : BaseNopEntityModel
 {
     #region Properties
 
@@ -25,5 +25,4 @@ public record Product3dObjectModel : BaseNopEntityModel
     public string AltAttribute { get; set; }
 
     #endregion
-
 }

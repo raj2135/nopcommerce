@@ -1,15 +1,16 @@
-﻿@model ProductDetailsModel
+﻿@model Product3dObjectModel
 
-@if (Model.Product3dObjectModel is not null)
+@if (Model?.Id > 0)
 {
-<!-- Import the component -->
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"></script>
-<model-viewer class="model-3d-viewer" src="@Model.Product3dObjectModel.ObjectUrl"
-    shadow-intensity=1
-    poster="@Model.Product3dObjectModel.PosterImageUrl"
-    alt="@Model.Product3dObjectModel.AlternateText"
-    loading="@(Model.Product3dObjectModel.LazyLoadEnabled ? "lazy" : "auto")"
-    @(Model.Product3dObjectModel.ZoomEnabled ? "" : "disable-zoom")
-    @(Model.Product3dObjectModel.AutoRotateEnabled ? "auto-rotate" : "")
-    @(Model.Product3dObjectModel.CameraControlEnabled ? "camera-controls" : "")></model-viewer>
+    <!-- Import the component -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"></script>
+    <model-viewer class="model-3d-viewer" src="@Model.ObjectUrl"
+        shadow-intensity=1
+        poster="@Model.PosterImageUrl"
+        alt="@Model.AlternateText"
+        loading="@(Model.LazyLoadEnabled ? "lazy" : "auto")"
+        @(Model.ZoomEnabled ? "" : "disable-zoom")
+        @(Model.AutoRotateEnabled ? "auto-rotate" : "")
+        @(Model.CameraControlEnabled ? "camera-controls" : "")>
+    </model-viewer>
 }

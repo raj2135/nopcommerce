@@ -2527,7 +2527,7 @@ public partial class ProductService : IProductService
     {
         ArgumentNullException.ThrowIfNull(product);
 
-        return _product3dObjectRepository.Table.FirstOrDefault(x => x.ProductId == product.Id);
+        return await _product3dObjectRepository.Table.FirstOrDefaultAsync(x => x.ProductId == product.Id);
     }
 
     /// <summary>
@@ -2538,19 +2538,6 @@ public partial class ProductService : IProductService
     public virtual async Task DeleteProduct3dObjectAsync(Product3dObject product3dObject)
     {
         await _product3dObjectRepository.DeleteAsync(product3dObject);
-    }
-
-    /// <summary>
-    /// Gets the 3D object by identifier
-    /// </summary>
-    /// <param name="product3dObjectId">The 3D object identifier</param>
-    /// <returns>
-    /// A task that represents the asynchronous operation
-    /// The task result contains the 3D object
-    /// </returns>
-    public virtual async Task<Product3dObject> GetProduct3dObjectByIdAsync(int product3dObjectId)
-    {
-        return await _product3dObjectRepository.GetByIdAsync(product3dObjectId, cache => default);
     }
 
     /// <summary>

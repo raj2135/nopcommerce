@@ -871,16 +871,6 @@ public partial interface IProductService
     Task DeleteProduct3dObjectAsync(Product3dObject product3dObject);
 
     /// <summary>
-    /// Gets the 3D object by identifier
-    /// </summary>
-    /// <param name="product3dObjectId">The 3D object identifier</param>
-    /// <returns>
-    /// A task that represents the asynchronous operation
-    /// The task result contains the 3D object
-    /// </returns>
-    Task<Product3dObject> GetProduct3dObjectByIdAsync(int product3dObjectId);
-
-    /// <summary>
     /// Inserts the 3D object
     /// </summary>
     /// <param name="product3dObject">The 3D object</param>

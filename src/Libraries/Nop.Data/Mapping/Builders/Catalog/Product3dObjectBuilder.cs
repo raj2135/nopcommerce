@@ -7,7 +7,7 @@ using Nop.Data.Extensions;
 namespace Nop.Data.Mapping.Builders.Catalog;
 
 /// <summary>
-/// Represents a product video mapping entity builder
+/// Represents a 3D object mapping entity builder
 /// </summary>
 public partial class Product3dObjectBuilder : NopEntityBuilder<Product3dObject>
 {

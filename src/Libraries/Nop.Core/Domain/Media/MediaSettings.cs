@@ -152,7 +152,6 @@ public partial class MediaSettings : ISettings
     /// </summary>
     public bool Object3dAutoRotateEnabled { get; set; }
 
-
     /// <summary>
     /// Gets or sets a value indicating whether lazy loading is enabled for 3D objects
     /// </summary>

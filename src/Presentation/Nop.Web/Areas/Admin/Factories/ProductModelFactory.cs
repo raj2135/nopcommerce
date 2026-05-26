@@ -54,7 +54,7 @@ public partial class ProductModelFactory : IProductModelFactory
     protected readonly IDiscountService _discountService;
     protected readonly IDiscountSupportedModelFactory _discountSupportedModelFactory;
     protected readonly IFilterLevelValueService _filterLevelValueService;
-    protected readonly ILanguageService _languageService;
+    protected readonly IHttpContextAccessor _httpContextAccessor;
     protected readonly ILocalizationService _localizationService;
     protected readonly ILocalizedModelFactory _localizedModelFactory;
     protected readonly IManufacturerService _manufacturerService;
@@ -102,7 +102,7 @@ public partial class ProductModelFactory : IProductModelFactory
         IDiscountService discountService,
         IDiscountSupportedModelFactory discountSupportedModelFactory,
         IFilterLevelValueService filterLevelValueService,
-        ILanguageService languageService,
+        IHttpContextAccessor httpContextAccessor,
         ILocalizationService localizationService,
         ILocalizedModelFactory localizedModelFactory,
         IManufacturerService manufacturerService,
@@ -146,7 +146,7 @@ public partial class ProductModelFactory : IProductModelFactory
         _discountService = discountService;
         _discountSupportedModelFactory = discountSupportedModelFactory;
         _filterLevelValueService = filterLevelValueService;
-        _languageService = languageService;
+        _httpContextAccessor = httpContextAccessor;
         _localizationService = localizationService;
         _localizedModelFactory = localizedModelFactory;
         _manufacturerService = manufacturerService;
@@ -702,9 +702,16 @@ public partial class ProductModelFactory : IProductModelFactory
         if (product3dObject is not null)
         {
             model ??= product3dObject.ToModel<Product3dObjectModel>();
-            model.FileUrl = $"{_webHelper.GetStoreLocation()}{NopMediaDefaults.Default3dObjectsDirectoryName}/{model.FileName}";
+
+            var path = _mediaSettings.UseAbsoluteImagePath
+                ? _webHelper.GetStoreLocation()
+                : $"{_httpContextAccessor.HttpContext?.Request.PathBase.Value}/";
+            model.FileUrl = $"{path}{NopMediaDefaults.DefaultImagesPath}/{NopMediaDefaults.Default3dObjectsDirectoryName}/{model.FileName}";
+
             model.UploadLimit = _mediaSettings.Object3dUploadSizeLimit;
-            model.PictureUrl = product3dObject.PreviewPictureId.HasValue ? await _pictureService.GetPictureUrlAsync(product3dObject.PreviewPictureId.Value) : string.Empty;
+            model.PictureUrl = product3dObject.PreviewPictureId.HasValue
+                ? await _pictureService.GetPictureUrlAsync(product3dObject.PreviewPictureId.Value)
+                : string.Empty;
 
             return model;
         }
@@ -1557,7 +1564,7 @@ public partial class ProductModelFactory : IProductModelFactory
 
                 //fill in additional values (not existing in the entity)
                 var picture = (await _pictureService.GetPictureByIdAsync(productPicture.PictureId))
-                              ?? throw new Exception("Picture cannot be loaded");
+                    ?? throw new Exception("Picture cannot be loaded");
 
                 productPictureModel.PictureUrl = (await _pictureService.GetPictureUrlAsync(picture)).Url;
 
@@ -1598,7 +1605,7 @@ public partial class ProductModelFactory : IProductModelFactory
 
                 //fill in additional values (not existing in the entity)
                 var video = (await _videoService.GetVideoByIdAsync(productVideo.VideoId))
-                            ?? throw new Exception("Video cannot be loaded");
+                    ?? throw new Exception("Video cannot be loaded");
 
                 productVideoModel.VideoUrl = video.VideoUrl;
 
@@ -1701,7 +1708,7 @@ public partial class ProductModelFactory : IProductModelFactory
         }
 
         var attribute = await _specificationAttributeService.GetProductSpecificationAttributeByIdAsync(specificationId.Value)
-                        ?? throw new ArgumentException("No specification attribute found with the specified id");
+            ?? throw new ArgumentException("No specification attribute found with the specified id");
 
         //a vendor should have access only to his products
         var currentVendor = await _workContext.GetCurrentVendorAsync();

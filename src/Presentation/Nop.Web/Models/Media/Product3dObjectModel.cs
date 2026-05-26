@@ -2,7 +2,7 @@
 
 namespace Nop.Web.Models.Media;
 
-public partial record Product3dObjectModel : BaseNopModel
+public partial record Product3dObjectModel : BaseNopEntityModel
 {
     public string ObjectUrl { get; set; }
     public string AlternateText { get; set; }

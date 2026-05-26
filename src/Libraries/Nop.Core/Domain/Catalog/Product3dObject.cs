@@ -3,7 +3,7 @@
 /// <summary>
 /// Represents a 3D object associated with a product
 /// </summary>
-public class Product3dObject : BaseEntity
+public partial class Product3dObject : BaseEntity
 {
     /// <summary>
     /// Gets or sets the name of the uploaded 3D object file

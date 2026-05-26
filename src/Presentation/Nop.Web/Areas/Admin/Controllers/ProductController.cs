@@ -99,6 +99,7 @@ public partial class ProductController : BaseAdminController
     protected readonly IWorkContext _workContext;
     protected readonly CurrencySettings _currencySettings;
     protected readonly LocalizationSettings _localizationSettings;
+    protected readonly MediaSettings _mediaSettings;
     protected readonly TaxSettings _taxSettings;
     protected readonly VendorSettings _vendorSettings;
     private static readonly char[] _separator = [','];
@@ -153,6 +154,7 @@ public partial class ProductController : BaseAdminController
         IWorkContext workContext,
         CurrencySettings currencySettings,
         LocalizationSettings localizationSettings,
+        MediaSettings mediaSettings,
         TaxSettings taxSettings,
         VendorSettings vendorSettings)
     {
@@ -202,6 +204,7 @@ public partial class ProductController : BaseAdminController
         _workContext = workContext;
         _currencySettings = currencySettings;
         _localizationSettings = localizationSettings;
+        _mediaSettings = mediaSettings;
         _taxSettings = taxSettings;
         _vendorSettings = vendorSettings;
     }
@@ -4098,7 +4101,7 @@ public partial class ProductController : BaseAdminController
 
                 await _productService.DeleteProduct3dObjectAsync(existed3dObject);
 
-                var pathTo3dObjects = _fileProvider.Combine(_fileProvider.MapPath("~/wwwroot"), NopMediaDefaults.Default3dObjectsDirectoryName);
+                var pathTo3dObjects = _fileProvider.Combine(_fileProvider.GetLocalImagesPath(_mediaSettings), NopMediaDefaults.Default3dObjectsDirectoryName);
 
                 if (!string.IsNullOrEmpty(existed3dObject.FileName))
                     _fileProvider.DeleteFile(_fileProvider.Combine(pathTo3dObjects, existed3dObject.FileName));
@@ -4158,7 +4161,7 @@ public partial class ProductController : BaseAdminController
         //remove path (passed in IE)
         var fileName = _fileProvider.GetFileName(httpPostedFile.FileName);
 
-        var pathTo3dObjects = _fileProvider.Combine(_fileProvider.MapPath("~/wwwroot"), NopMediaDefaults.Default3dObjectsDirectoryName);
+        var pathTo3dObjects = _fileProvider.Combine(_fileProvider.GetLocalImagesPath(_mediaSettings), NopMediaDefaults.Default3dObjectsDirectoryName);
         _fileProvider.CreateDirectory(pathTo3dObjects);
 
         var uploadedName = $"{_fileProvider.GetFileNameWithoutExtension(fileName)}_{product.Id:00000}{_fileProvider.GetFileExtension(fileName)}";

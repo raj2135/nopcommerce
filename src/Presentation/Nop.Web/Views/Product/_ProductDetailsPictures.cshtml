@@ -3,7 +3,7 @@
 @{
     var galeryThumbsCount = Model.PictureModels.Count;
 
-    if (Model.Product3dObjectModel != null)
+    if (Model.Product3dObjectModel?.Id > 0)
         galeryThumbsCount++;
 }
 
@@ -29,7 +29,7 @@
             <img alt="@Model.DefaultPictureModel.AlternateText" src="@Model.DefaultPictureModel.ImageUrl" title="@Model.DefaultPictureModel.Title" id="main-product-img-@Model.Id" />
         }
 
-        @await Html.PartialAsync("_ProductDetails3dObject", Model)
+        @await Html.PartialAsync("_ProductDetails3dObject", Model.Product3dObjectModel)
     </div>
     @if (galeryThumbsCount > 1 && Model.DefaultPictureZoomEnabled)
     {
@@ -41,7 +41,7 @@
                 </a>
             }
 
-            @if(Model.Product3dObjectModel != null)
+            @if (Model.Product3dObjectModel?.Id > 0)
             {
                 <a class="thumb-item" data-is3d="true">
                     <img src="@Model.Product3dObjectModel.ThumbImageUrl" alt="@Model.Product3dObjectModel.AlternateText" data-model-viewer="1" />
@@ -104,7 +104,7 @@
                         <img src="@picture.ThumbImageUrl" alt="@picture.AlternateText" title="@picture.Title" data-defaultsize="@picture.ImageUrl" data-fullsize="@picture.FullSizeImageUrl" />
                     </div>
                 }
-                @if (Model.Product3dObjectModel != null)
+                @if (Model.Product3dObjectModel?.Id > 0)
                 {
                     <div class="thumb-item">
                         <img src="@Model.Product3dObjectModel.ThumbImageUrl" alt="@Model.Product3dObjectModel.AlternateText" data-model-viewer="1" />
@@ -132,7 +132,6 @@
                                     .attr('href', $(this).attr('data-fullsize'));
                                 $('#main-product-img-lightbox-anchor-@Model.Id').attr('title', $(this).attr('title'));
                             }
-
                         });
                 });
             </script>

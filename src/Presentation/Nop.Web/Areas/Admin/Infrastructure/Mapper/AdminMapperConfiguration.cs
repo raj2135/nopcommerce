@@ -709,8 +709,11 @@ public partial class AdminMapperConfiguration : Profile, IOrderedMapperProfile
             .ForMember(entity => entity.ProductId, options => options.Ignore());
 
         CreateMap<Product3dObject, Product3dObjectModel>()
+            .ForMember(model => model.UploadLimit, options => options.Ignore())
+            .ForMember(model => model.FileUrl, options => options.Ignore())
             .ForMember(model => model.PictureUrl, options => options.Ignore());
-        CreateMap<Product3dObjectModel, Product3dObject>();
+        CreateMap<Product3dObjectModel, Product3dObject>()
+            .ForMember(entity => entity.ProductId, options => options.Ignore());
     }
 
     /// <summary>
@@ -1142,6 +1145,7 @@ public partial class AdminMapperConfiguration : Profile, IOrderedMapperProfile
             .ForMember(model => model.ProductThumbPictureSize_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.VendorThumbPictureSize_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.ProductDefaultImageId_OverrideForStore, options => options.Ignore())
+            .ForMember(model => model.AllowSvgUploads_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.Object3dAutoRotateEnabled_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.Object3dCameraControlEnabled_OverrideForStore, options => options.Ignore())
             .ForMember(model => model.Object3dDefaultPreviewImageId_OverrideForStore, options => options.Ignore())
